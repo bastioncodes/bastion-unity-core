@@ -1,0 +1,20 @@
+{
+  "name": "com.bastion.codes.core",
+  "version": "0.1.0",
+  "displayName": "Bastion Core",
+  "description": "Foundational utilities and conventions for building Unity games.",
+  "unity": "6000.3",
+  "unityRelease": "2f1",
+  "keywords": [
+    "codes",
+    "bastion",
+    "unity",
+    "foundation",
+    "utility"
+  ],
+  "author": {
+    "name": "Bastion Codes",
+    "email": "dev@bastion.codes",
+    "url": "https://bastion.codes"
+  }
+}
