@@ -1,7 +1,6 @@
 ﻿using System;
-using Bastion.Core.Lifecycle;
 
-namespace Bastion.Core
+namespace Bastion.Core.Lifecycle
 {
     public abstract class UnityManager : Manager, IUpdate, IFixedUpdate, ILateUpdate
     {
