@@ -8,7 +8,7 @@ using Color = Bastion.Core.Utilities.Color;
 
 namespace Bastion.Core
 {
-    public abstract class AppBehavior : Singleton<AppBehavior>
+    public abstract class AppBehaviour : Singleton<AppBehaviour>
     {
         protected UnityLifecycleHook UnityLifecycleHook { get; private set; }
         
