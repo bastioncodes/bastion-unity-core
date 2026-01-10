@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 namespace Bastion.Core.Lifecycle
 {
@@ -9,6 +10,9 @@ namespace Bastion.Core.Lifecycle
     public abstract class Manager : IDisposable
     {
         public static event Action<Type> ManagerInitialized;
+        
+        /// <inheritdoc cref="Bastion.Core.Services.Resolve" />
+        protected T Resolve<T>() where T : class => Services.Resolve<T>();
 
         /// <summary>
         /// Starts and initializes the manager.
@@ -16,13 +20,21 @@ namespace Bastion.Core.Lifecycle
         /// </summary>
         /// <param name="onComplete">Callback invoked when initialization is successfully completed.</param>
         /// <param name="onError">Callback invoked if an initialization error occurs.</param>
-        public virtual void Awake(Action onComplete = null, Action<Exception> onError = null)
+        public virtual void Init(Action onComplete = null, Action<Exception> onError = null)
         {
-            Start(() =>
+            try
             {
-                ManagerInitialized?.Invoke(GetType());
-                onComplete?.Invoke();
-            }, onError);
+                Start(() =>
+                {
+                    ManagerInitialized?.Invoke(GetType());
+                    onComplete?.Invoke();
+                }, onError);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                onError?.Invoke(e);
+            }
         }
         
         /// <summary>

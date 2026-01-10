@@ -5,7 +5,7 @@ namespace Bastion.Core
 {
     public abstract class UnityManager : Manager, IUpdate, IFixedUpdate, ILateUpdate
     {
-        public override void Awake(Action onComplete = null, Action<Exception> onError = null)
+        public override void Init(Action onComplete = null, Action<Exception> onError = null)
         {
             // Only register the lifecycle methods that the derived class overrides
             UnityLifecycleHook.Instance.Register(this, 
@@ -14,12 +14,14 @@ namespace Bastion.Core
                 hasLateUpdate: GetType().GetMethod(nameof(LateUpdate))?.DeclaringType != typeof(UnityManager)
             );
             
-            base.Awake(onComplete, onError);
+            base.Init(onComplete, onError);
         }
         
         public override void Dispose()
         {
             UnityLifecycleHook.Instance.Unregister(this);
+            
+            base.Dispose();
         }
 
         public virtual void Update()
